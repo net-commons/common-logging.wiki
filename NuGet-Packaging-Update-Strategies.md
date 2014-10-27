@@ -1,6 +1,6 @@
 Following is a list of possible strategies to pursue that could be used to address [the issues outlined here](https://github.com/net-commons/common-logging/wiki/Common.Logging-Packaging-and-Versions).
 
-We've opened an issue [here] for the community to further discuss ideas re: adopting one of the following strategies, combining one or more of the strategies identified here, or even offering still another strategy altogether. 
+We've opened an issue [here](https://github.com/net-commons/common-logging/issues/63) for the community to further discuss ideas re: adopting one of the following strategies, combining one or more of the strategies identified here, or even offering still another strategy altogether. 
 
 ## Strategy 1: Packages Remain as-is today
 
