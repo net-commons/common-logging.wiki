@@ -11,6 +11,7 @@ The simplest way to understand the history of the versioning and packaging choic
 When Common.Logging 1.0 was released, it supported only a single version of each logging framework -- the latest version of each available at the time (e.g., NLog 1.0, Log4Net 1.2.9).  The binary that specifically supported NLog was named simply Common.Logging.NLog.  This worked fine so long as there was only a single version of NLog (Nlog 1.0), but what do you do when NLog 2.0 is released and we want to support that in Common.Logging as well?
 
 The decision at the time was to handle this as follows:
+
 1. update the Common.Loggin.NLog binary to support the new NLog 2.0
 2. introduce a new binary to support the "older" NLog 1.0 and append a version suffix to it to distinguish that it supported only the "older" version (e.g., Common.Logging.NLog10)
 
