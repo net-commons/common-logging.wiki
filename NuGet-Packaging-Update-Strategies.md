@@ -21,7 +21,7 @@ In this strategy we update the existing packages (e.g., Common.Logging.NLog) as 
 
 1. remove ALL BINARIES from the package
 2. update the description of the package to include e.g., "DEPRECATED, DO NOT USE"
-3. we provide a readme, etc. in the package that points to [this Wiki page] that explains the reason the package is deprecated
+3. we provide a readme, etc. in the package that points to [this Wiki page](https://github.com/net-commons/common-logging/wiki/Common.Logging-Packaging-and-Versions) that explains the reason the package is deprecated
 
 **PRO:**
 
