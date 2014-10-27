@@ -3,6 +3,7 @@ Following is a list of possible strategies to pursue that could be used to addre
 We've opened an issue [here] for the community to further discuss ideas re: adopting one of the following strategies, combining one or more of the strategies identified here, or even offering still another strategy altogether. 
 
 Strategy 1: Packages Remain as-is today
+
 In this strategy, we literally DO NOTHING.  The existing packages remain in NuGet as-is.  The existing problems remain.
 
 PRO:
