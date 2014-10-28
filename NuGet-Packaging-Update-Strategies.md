@@ -59,13 +59,13 @@ In this strategy, we update the package and:
 4. Add the readme to the package that has a similar same scary message.
 5. Update the dependencies to specify hard NLog version 1.0.0.505  (not >= version but strict)
 1. *4a* Update the official packages to have a standard branded icon. See [this example](http://www.clker.com/cliparts/H/W/2/X/1/1/brown-log-with-green-leaf.svg)
-1. *4a* Update the official packages to have nuspec [*tags*](http://docs.nuget.org/docs/reference/nuspec-reference). eg: tag=nlog for nlog20, nlog30
+1. *4a* Update the official packages to have nuspec [*tags*](http://docs.nuget.org/docs/reference/nuspec-reference). eg: tag=nlog for the nlog20, nlog30 packages 
 
 **PRO:**
 
 1. Blind *updaters* of the dead package will not be affected
 2. Confused *installers* of the dead package will see multiple visual cues in the different icons, readme, nlog references
-3. Users searching for "common logging nlog" will discover the nlog20 & nlog30 packages vai the tags. Currently, using those search terms does not yield nlog20 packages which is probably the main source of confusion.
+3. Users searching for "common logging nlog" will discover the nlog20 & nlog30 packages via the tags. Currently, using those search terms does not yield nlog20 packages which is probably the main source of confusion.
 
 
 **CON:**
