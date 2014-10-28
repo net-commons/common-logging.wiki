@@ -49,3 +49,25 @@ In this strategy, we update the existing packages (e.g., Common.Logging.NLog) as
 1. This approach reintroduces the issue of the developer updating their e.g., Common.Loggin.NLog package and having it "silently" change their logging framework from NLog 2.0 to NLog 3.1 as part of the update process
 2. This approach reintroduces the issue of being unable to tell from the package name the version of the target logging platform supported by the package
 3. This approach requires update/maintenance of the e.g., Common.Logging.NLog package over time (i.e., when NLog 4.0 is released, Common.Logging.NLog would need to be updated to contain a pointer to Common.Logging.NLog40 instead of Common.Logging.NLog31)
+
+## Strategy 4: Update NOOP, Install Warning Package
+In this strategy, we update the package and:
+
+1. Leave the binaries intact
+2. Set the package icon to a [skull & cross bones](http://www.clker.com/cliparts/1/9/0/4/11954356601633557489ryanlerch_skull_and_crossbones.svg.med.png)
+3. Update the nuspec description to be a scary "Deprecated do not use"
+4. Add the readme to the package that has a similar same scary message.
+5. Update the dependencies to specify hard NLog version 1.0.0.505  (not >= version but strict)
+1. *4a* Update the official packages to have a standard branded icon. See [this example](http://www.clker.com/cliparts/H/W/2/X/1/1/brown-log-with-green-leaf.svg)
+1. *4a* Update the official packages to have nuspec [*tags*](http://docs.nuget.org/docs/reference/nuspec-reference). eg: tag=nlog for nlog20, nlog30
+
+**PRO:**
+
+1. Blind *updaters* of the dead package will not be affected
+2. Confused *installers* of the dead package will see multiple visual cues in the different icons, readme, nlog references
+3. Users searching for "common logging nlog" will discover the nlog20 & nlog30 packages vai the tags. Currently, using those search terms does not yield nlog20 packages which is probably the main source of confusion.
+
+
+**CON:**
+
+1. None?
