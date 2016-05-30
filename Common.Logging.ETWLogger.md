@@ -98,7 +98,7 @@ logger.Warn("Message to Log here!");
 
 ``` 
 
-...and in e.g., `app.config`, `web.config` as follows:
+This can also be controlled in e.g., `app.config`, `web.config` files as follows:
 
 
 ```xml
@@ -124,7 +124,12 @@ logger.Warn("Message to Log here!");
 
 Note that the `LogLevel` setting is considered a *minimum* setting, with greater logging levels implicitly included.  Consider the following example:
 - `INFO` is a lower `LogLevel` than `ERROR`
-- setting the `LogLevel` to `ERROR` will not log all `ERROR` events but not `INFO` events
+- setting the `LogLevel` to `ERROR` will log all `ERROR` events but not `INFO` events
 - setting the `LogLevel` to `INFO` will log all `INFO` events but also all `ERROR` events 
 
 ## Known Limitations ##
+The known limitations of `Common.Logging.ETWLogger` all stem from several of the inherent limitations of the `Microsoft.Diagnostics.Tracing.EventSource` package upon which `Common.Logging.ETWLogger` depends for its ability to communicate with the native ETW subsystem.
+
+### Event Naming Limitations ###
+
+### Exception Reporting Limitations ###
