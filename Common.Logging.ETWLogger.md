@@ -13,7 +13,7 @@ logger.Warn("Message to Log here!");
 
 ```
 
-- To Configure the logger via e.g., App.config, web.config files, add the relevant sections to your .config file:
+- To Configure the logger via e.g., `app.config`, `web.config` files, add the relevant sections to your `.config` file:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -54,7 +54,7 @@ logger.Warn("Message to Log here!");
 
 ``` 
 
-This can be configured in e.g., app.config, web.config files as follows:
+This can be configured in e.g., `app.config`, `web.config` files as follows:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -80,14 +80,14 @@ This can be configured in e.g., app.config, web.config files as follows:
 #### Requirements for custom `EventSource` Sub-Classes ####
 In order for `Common.Logging.ETWLogger` to properly interact with your custom `EventSource`-derived sub-class, the following requirements must be satisfied:
 
-1. Your custom sub-class must derive from `Microsoft.Diagnostics.Tracing.EventSource`.  Note: the `Microsoft.Diagnostics.Tracing.EventSource` package also places a number of other restrictions on types derived from `EventSource` and of course your own sub-class must satisfy all of these as well.  There are two MSWORD documents containted in the `Microsoft.Diagnostics.Tracing.EventSource` package that cover these additional requirements in full detail. 
+1. Your custom sub-class must derive from `Microsoft.Diagnostics.Tracing.EventSource`.  Note: the `Microsoft.Diagnostics.Tracing.EventSource` package also places a number of other restrictions on types derived from `EventSource` and of course your own sub-class must satisfy all of these as well.  There are two MS-WORD documents contained in the `Microsoft.Diagnostics.Tracing.EventSource` package that cover these additional requirements in full detail. 
 2. Your custom sub-class must implement the `Common.Logging.ETW.ICommonLoggingEventSource` interface.  This is a `Common.Logging`-specific interface that `Common.Logging.ETWLogger` expects any custom `EventSource`-derived type to fully-implement.  For more detail, see [the full interface definition](https://github.com/net-commons/common-logging/blob/master/src/Common.Logging.ETWLogger/Logging/ETW/ICommonLoggingEventSource.cs) and refer to [the default implementation of this interface](https://github.com/net-commons/common-logging/blob/master/src/Common.Logging.ETWLogger/Logging/ETW/CommonLoggingEventSource.cs) provided with `Common.Logging.ETWLogger` as an example of this.
-3. If you intend the `ETWLoggerAdapter`to be configued to use your custom sub-class via e.g., app.config, web.config, your custom sub-class *must* expose an empty/zero-arg constructor.  At run-time, the `ETWLoggerAdapter` will use this ctor to instantiate an instance of your custom sub-class at run-time after reading the type declaration from the .config file.  If this empty/zero-arg ctor isn't present, `Common.Logging.ETWLogger` will throw an exception.  Note: if you intend to *only* configure the `ETWLoggerAdapter` via code, then this empty/zero-arg ctor is *not* required.
+3. If you intend the `ETWLoggerAdapter`to be configured to use your custom sub-class via e.g., `app.config`, `web.config`, your custom sub-class *must* expose an empty/zero-arg constructor.  At run-time, the `ETWLoggerAdapter` will use this ctor to instantiate an instance of your custom sub-class from the type declaration in the `.config` file provided in the `commonLoggingEventSourceType` argument.  If this empty/zero-arg ctor isn't present, `Common.Logging.ETWLogger` will throw an exception.  Note: if you intend to *only* configure the `ETWLoggerAdapter` via code (by setting the property on the `ETWLoggerAdapter` directly), then this empty/zero-arg ctor is *not* required.
 
 
 
 ### Minimum Log Level ###
-The minimum logging level can be in code as follows:
+The minimum logging level for `Common.Logging.ETWLogger` can be controlled in code.  The `ETWLoggerAdapter` exposes a `.LogLevel` property to control this behavior:
 
 ```csharp
 var adapter = new ETWLoggerAdapter();
@@ -98,7 +98,7 @@ logger.Warn("Message to Log here!");
 
 ``` 
 
-...and in e.g., app.config, web.config as follows:
+...and in e.g., `app.config`, `web.config` as follows:
 
 
 ```xml
@@ -123,8 +123,8 @@ logger.Warn("Message to Log here!");
 ```
 
 Note that the `LogLevel` setting is considered a *minimum* setting, with greater logging levels implicitly included.  Consider the following example:
-- `INFO` is a lower LogLevel than `ERROR`
-- setting the `LogLevel` to `ERROR` will not log `INFO` events
-- setting the `LogLevel` to `INFO` will log all INFO events but also all `ERROR` events 
+- `INFO` is a lower `LogLevel` than `ERROR`
+- setting the `LogLevel` to `ERROR` will not log all `ERROR` events but not `INFO` events
+- setting the `LogLevel` to `INFO` will log all `INFO` events but also all `ERROR` events 
 
 ## Known Limitations ##
