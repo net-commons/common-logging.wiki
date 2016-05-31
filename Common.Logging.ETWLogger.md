@@ -131,5 +131,33 @@ Note that the `LogLevel` setting is considered a *minimum* setting, with greater
 The known limitations of `Common.Logging.ETWLogger` all stem from several of the inherent limitations of the `Microsoft.Diagnostics.Tracing.EventSource` package upon which `Common.Logging.ETWLogger` depends for its ability to communicate with the native ETW subsystem.
 
 ### Event Naming Limitations ###
+One of the consequences of using the `Microsoft.Diagnostics.Tracing.EventSource` package as the basis for communicating with the ETW subsystem is that all logging will be reported to ETW in events of the form `EventSourceDerivedTypeName/LoggingMethodName`.  The `Microsoft.Diagnostics.Tracing.EventSource` package supports using an attribute to override the `EventSourceDerivedTypeName` portion of the event name to be reported, and this is the approach used in the default `EventSource`-derived type provided by `Common.Logging.ETWLogger`.
+
+As you can see [here](https://github.com/net-commons/common-logging/blob/master/src/Common.Logging.ETWLogger/Logging/ETW/CommonLoggingEventSource.cs#L7), the name of the `EventSource` that will appear in ETW logs when using this default class has been set to `Common.Logging.ETWLogger`.  When combined with the methodnames in that same type, events reported to ETW will appear in e.g., the following form:
+- Common.Logging.ETWLogger/Warn ...
+- Common.Logging.ETWLogger/Info ...
+
+Because the name that is reported to ETW by `Microsoft.Diagnostics.Tracing.EventSource` is a combination of the name of the `EventSource`-derived type (or the value of the attribute) and the method name invoked in the `EventSource`-derived type, there is no opportunity for `Common.Logging.ETWLogger` to influence these values *at runtime*.  This means that *all* events reported to ETW from *any* project using `Common.Logging` (and the default `EventSource`-derived type) will have the *same* event names.
+
+If you desire to have different/unique event names reported to ETW (for your project or even different subsystems of your project), the *only* mechanism for developers to influence these values is to provide your own custom `EventSource`-derived type and "switch them out" as needed using the techniques noted in the earlier Advanced Configuration section.
 
 ### Exception Reporting Limitations ###
+One of the limitations of using the `Microsoft.Diagnostics.Tracing.EventSource` package as the basis for communicating with the ETW subsystem is that in this form ETW can only accept primitive types (e.g., `int`, `string`) and `DateTime` values to record.
+
+In the case of logging simple text messages (e.g., diagnostic scenarios), this isn't an issue since we can easily pass a `string` to ETW to record.  However, in the case of recording an `Exception`, we cannot pass the Exception object  through to ETW to record.  To mitigate this as best we can within the constraints of the `Microsoft.Diagnostics.Tracing.EventSource` package, `Common.Logging.ETWLogger` will report the `Exception` in its `string` representation by first calling `.ToString()` on the logged `Exception` and then reporting it to ETW.
+
+This will result in a recording of the type of the `Exception` being logged and its `.Message` property, but may not preserve fully-detailed stack-traces in all cases (due to the inherent limitations of the default implementation of the `.Tostring()` method in the .NET `System.Exception` class).  If you desire more detailed logging of exceptions in ETW, you're only recourse is to throw your own Exceptions, overriding the `.ToString()` method to provide the detail you're seeking.
+
+Another limitation of the `Microsoft.Diagnostics.Tracing.EventSource` package is that all logging methods in the `EventSource`-derived type must have unique names -- overloaded methods (those with identical methodnames but whose param signature differs) are not permitted.  This means that while the `Common.Logging.ILog` interface can offer methods like the following:
+- `logger.Warn(string message)`
+- `logger.Warn(string message, Exception exception)`
+
+...such overloads cannot be reproduceed in `EventSource`-derived types (since the methodname is a component of the reported event name in ETW, the name of each method that logs to ETW must be unique -- regardless of param signature).
+
+To mitigate this limitation, `Common.Logging.ETWLogger` must use two *different* methods in its `EventSource`-derived type to handle logging with and without an `Exception`.  This strategy is illustrated in the definition of the `ICommonLoggingEventSource` interface that offers e.g., the following typical duality of method to handle this situation:
+- `.Warn(string message)`
+- `.WarnException(string message, string exception)`
+
+Note that unless you are implementing your own `EventSource`-derived type, much of this complexity is hidden from the consumer of `Common.Logging.ETWLogger` because you would (typically) code against the `Common.Logging.ILog` interface which of course continues to expose a richer set of overloaded method signatures e.g.,
+- `ILog.Warn(string message)`
+- `ILog.Warn(string message, Exception exception)`
